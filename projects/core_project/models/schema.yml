@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Public customer dimension exposed to downstream projects.
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: customer_id
+        data_type: integer
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        data_type: varchar
+      - name: customer_tier
+        data_type: varchar

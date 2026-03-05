@@ -1,0 +1,102 @@
+name: dbt-loom mesh demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  core_project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Build core project
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/profiles
+          DBT_LOOM_WAREHOUSE_PATH: ${{ github.workspace }}/warehouse/analytics.duckdb
+        run: |
+          cd projects/core_project
+          ../../.venv/bin/dbt seed
+          ../../.venv/bin/dbt run
+          ../../.venv/bin/dbt test
+
+      - name: Publish manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-manifest
+          path: projects/core_project/target/manifest.json
+
+      - name: Publish warehouse artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-warehouse
+          path: warehouse/analytics.duckdb
+
+  downstream_projects:
+    runs-on: ubuntu-latest
+    needs: core_project
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Download core manifest artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: core-manifest
+          path: projects/core_project/target
+
+      - name: Download core warehouse artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: core-warehouse
+          path: warehouse/
+
+      - name: Build finance project
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/profiles
+          DBT_LOOM_WAREHOUSE_PATH: ${{ github.workspace }}/warehouse/analytics.duckdb
+          CORE_PROJECT_MANIFEST_PATH: ${{ github.workspace }}/projects/core_project/target/manifest.json
+        run: |
+          cd projects/finance_project
+          ../../.venv/bin/dbt seed
+          ../../.venv/bin/dbt run
+          ../../.venv/bin/dbt test
+          ../../.venv/bin/dbt docs generate
+          ../../.venv/bin/python ../../scripts/mark_external_nodes_for_docs.py
+          ../../.venv/bin/python ../../scripts/flag_external_nodes.py
+
+      - name: Build marketing project
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/profiles
+          DBT_LOOM_WAREHOUSE_PATH: ${{ github.workspace }}/warehouse/analytics.duckdb
+          CORE_PROJECT_MANIFEST_PATH: ${{ github.workspace }}/projects/core_project/target/manifest.json
+        run: |
+          cd projects/marketing_project
+          ../../.venv/bin/dbt seed
+          ../../.venv/bin/dbt run
+          ../../.venv/bin/dbt test
+          ../../.venv/bin/dbt docs generate
+          ../../.venv/bin/python ../../scripts/mark_external_nodes_for_docs.py
+          ../../.venv/bin/python ../../scripts/flag_external_nodes.py

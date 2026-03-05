@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: fct_revenue_by_customer
+    description: Revenue aggregated by customer using cross-project ref via dbt-loom.
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: customer_name
+      - name: customer_tier
+      - name: total_revenue

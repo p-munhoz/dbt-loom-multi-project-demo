@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+
+# dbt artifacts
+logs/
+target/
+*/target/
+*/logs/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+uv.lock

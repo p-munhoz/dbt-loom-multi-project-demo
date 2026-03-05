@@ -1,0 +1,7 @@
+event_id,customer_id,campaign_channel,clicks
+2001,1,email,5
+2002,1,social,2
+2003,2,search,4
+2004,3,email,7
+2005,4,social,1
+2006,3,search,3

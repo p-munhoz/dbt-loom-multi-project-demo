@@ -1,0 +1,5 @@
+manifests:
+  - name: core_project
+    type: file
+    config:
+      path: $CORE_PROJECT_MANIFEST_PATH

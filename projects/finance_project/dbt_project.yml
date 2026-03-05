@@ -1,0 +1,15 @@
+name: finance_project
+version: '1.0.0'
+config-version: 2
+profile: finance_project
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  finance_project:
+    +materialized: table
+
+seeds:
+  finance_project:
+    +schema: finance

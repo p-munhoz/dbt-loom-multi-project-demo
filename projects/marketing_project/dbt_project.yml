@@ -1,0 +1,15 @@
+name: marketing_project
+version: '1.0.0'
+config-version: 2
+profile: marketing_project
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  marketing_project:
+    +materialized: table
+
+seeds:
+  marketing_project:
+    +schema: marketing

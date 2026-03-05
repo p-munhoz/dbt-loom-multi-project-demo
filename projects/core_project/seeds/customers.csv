@@ -1,0 +1,5 @@
+customer_id,customer_name,customer_tier
+1,Alice,Gold
+2,Bob,Silver
+3,Carol,Gold
+4,David,Bronze

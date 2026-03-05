@@ -1,0 +1,15 @@
+name: core_project
+version: '1.0.0'
+config-version: 2
+profile: core_project
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  core_project:
+    +materialized: table
+
+seeds:
+  core_project:
+    +schema: core

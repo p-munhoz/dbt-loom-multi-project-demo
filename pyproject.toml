@@ -1,0 +1,9 @@
+[project]
+name = "dbt-loom-multi-project-demo"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "dbt-core",
+    "dbt-duckdb",
+    "dbt-loom",
+]

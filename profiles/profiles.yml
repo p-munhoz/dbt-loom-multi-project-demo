@@ -1,0 +1,26 @@
+core_project:
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_LOOM_WAREHOUSE_PATH', 'warehouse/analytics.duckdb') }}"
+      schema: core
+      threads: 4
+  target: dev
+
+finance_project:
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_LOOM_WAREHOUSE_PATH', 'warehouse/analytics.duckdb') }}"
+      schema: finance
+      threads: 4
+  target: dev
+
+marketing_project:
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_LOOM_WAREHOUSE_PATH', 'warehouse/analytics.duckdb') }}"
+      schema: marketing
+      threads: 4
+  target: dev
